@@ -1,0 +1,20 @@
+import { useEffect, useState } from 'react';
+import { Search, SlidersHorizontal, MapPin, HeartPulse, Clock3, ShieldCheck, RotateCcw, Droplets } from 'lucide-react';
+import { api } from '../services/api';
+import { useAuth } from '../context/AuthContext';
+import RequestCard from '../components/RequestCard';
+export default function Requests() {
+  const { token, user } = useAuth();
+  const [items, setItems] = useState([]); const [bloodGroup, setBloodGroup] = useState(''); const [city, setCity] = useState(''); const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
+  async function load() { setBusy(true); try { const params = new URLSearchParams(); if (bloodGroup) params.set('bloodGroup', bloodGroup); if (city.trim()) params.set('city', city.trim()); const data = await api(`/requests?${params}`, { token }); setItems(data.requests || []); setError(''); } catch (e) { setError(e.message); } finally { setBusy(false); } }
+  useEffect(() => { load(); }, []);
+  return <div className="expanded-page requests-page">
+    <section className="page-hero-panel requests-hero"><div><span className="section-kicker">THE LIFELINK COMMUNITY BOARD</span><h1>Every request is a chance to help<span>.</span></h1><p>All active blood requirements shared by hospitals appear on this community board. Filter by blood group or city to browse requests.</p><div className="page-hero-points"><span><HeartPulse size={14}/> Community requests</span><span><ShieldCheck size={14}/> Privacy-aware</span><span><Clock3 size={14}/> Latest updates</span></div></div><div className="page-hero-icon"><Droplets size={62}/><span>Be there<br/>when it matters</span></div></section>
+    <div className="request-summary-strip"><div><b>{items.length}</b><span>{busy ? 'Refreshing requests' : 'Requests in this view'}</span></div><div><b>{bloodGroup || 'All groups'}</b><span>Blood group filter</span></div><div><b>{city || 'All locations'}</b><span>Location filter</span></div></div>
+    <section className="expanded-content-section"><div className="expanded-section-heading"><div><span className="section-kicker">FIND A MATCHING REQUEST</span><h2>Browse community needs</h2><p>Use the filters to narrow the list. Contact details and next steps are shown on each request card.</p></div><button className="btn btn-outline" onClick={() => { setBloodGroup(''); setCity(''); api('/requests', { token }).then(data => setItems(data.requests || [])).catch(e => setError(e.message)); }}><RotateCcw size={14}/> Reset filters</button></div>
+      <div className="filter-bar expanded-filter-bar"><div className="filter-search"><MapPin/><input value={city} onChange={e => setCity(e.target.value)} placeholder="Filter by city or area" onKeyDown={e => e.key === 'Enter' && load()}/></div><select value={bloodGroup} onChange={e => setBloodGroup(e.target.value)}><option value="">All blood groups</option>{['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(group => <option key={group}>{group}</option>)}</select><button className="btn btn-primary" onClick={load} disabled={busy}><Search size={16}/> {busy ? 'Applying…' : 'Apply filters'}</button></div>
+      {error && <div className="error-box">{error}</div>}{items.length ? <div className="request-grid">{items.map(item => <RequestCard key={item._id} item={item} onChange={load}/>)}</div> : <div className="empty-state"><div><SlidersHorizontal/></div><h3>{busy ? 'Loading requests…' : error ? 'Could not load requests' : 'No matching requests'}</h3><p>{error ? 'See the red message above for what went wrong.' : 'No open hospital requests are available right now.'} Requests appear here as soon as hospitals publish them. Try Reset filters if you are filtering the list.</p></div>}
+    </section>
+    <div className="expanded-safety-note"><ShieldCheck size={18}/><div><b>Important medical reminder</b><p>LifeLink provides coordination and educational matching only. A licensed blood bank or qualified clinician must confirm donor eligibility, compatibility, testing and availability.</p></div></div>
+  </div>;
+}

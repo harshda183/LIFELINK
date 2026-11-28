@@ -1,0 +1,2 @@
+import {Router} from 'express';import {register,login,refresh,logout,me} from '../controllers/authController.js';import {protect} from '../middleware/auth.js';import {authLimiter} from '../middleware/rateLimit.js';
+const r=Router();r.post('/register',authLimiter,register);r.post('/login',authLimiter,login);r.post('/refresh',refresh);r.post('/logout',protect,logout);r.get('/me',protect,me);export default r;

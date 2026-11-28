@@ -1,0 +1,10 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, ShieldCheck, PhoneCall, CircleHelp } from 'lucide-react';
+const faqs = [
+  ['Does LifeLink confirm that a donor is medically eligible?', 'No. LifeLink uses simplified project matching rules to identify possible contacts. A qualified blood-bank professional must assess eligibility, testing, compatibility and consent.'],
+  ['Does the map show a donor’s home address?', 'No. The map feature is designed to show your own location only after you grant permission and nearby healthcare facilities from OpenStreetMap data. It does not publish donor home locations.'],
+  ['What should I do in a real emergency?', 'Contact emergency services and a licensed hospital or blood bank directly. Do not rely on this academic demonstration platform as an emergency dispatch service.'],
+  ['Can I stop receiving donor alerts?', 'Yes. Donors can switch their availability off from their donor profile. You can also sign out to disconnect the live alert session.'],
+  ['Why is my location permission requested?', 'Your browser location is used only when you choose the nearby-facilities feature. You can deny permission and still use the rest of LifeLink.'],
+];
+export default function Help(){return <main className="info-page"><section className="info-hero compact"><span className="section-kicker">HELP & SAFETY</span><h1>Clear guidance for using LifeLink responsibly.</h1><p>Find answers about accounts, alerts, location privacy and the limits of this academic platform.</p></section><div className="help-layout"><section className="faq-list">{faqs.map(([q,a])=><details className="faq-item" key={q}><summary><CircleHelp size={18}/>{q}</summary><p>{a}</p></details>)}</section><aside className="safety-card"><ShieldCheck size={28}/><h2>Important safety notice</h2><p>LifeLink is for coordination and education only. It does not replace professional medical advice, clinical screening, blood-bank testing or emergency services.</p><Link to="/about">About the project <ArrowUpRight size={15}/></Link></aside></div></main>}

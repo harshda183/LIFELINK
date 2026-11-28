@@ -1,0 +1,24 @@
+# Manual testing checklist
+
+- [ ] Health endpoint returns 200.
+- [ ] Register donor; confirm `User` and `Donor` documents are created.
+- [ ] Register hospital; confirm donor profile is not created.
+- [ ] Login returns access and refresh tokens; password is not returned.
+- [ ] `/api/auth/me` rejects missing/invalid access token.
+- [ ] Donor cannot create a hospital request; hospital cannot update donor profile.
+- [ ] Hospital creates request; matching donor receives `blood:alert`.
+- [ ] Wrong city, wrong blood group, unavailable donor, or recent donation is excluded from matches.
+- [ ] Matched donor can accept/decline; duplicate response updates same record.
+- [ ] Another donor cannot respond to an unmatched request.
+- [ ] Hospital can inspect own matched donors and update own request only.
+- [ ] Admin stats show donor counts, request demand by blood group, and request status aggregation; non-admin receives 403.
+- [ ] Refresh token rotates; old refresh token is rejected.
+- [ ] Logout revokes refresh token.
+- [ ] Invalid ObjectId and schema validation errors return appropriate HTTP codes.
+- [ ] Public `/explore` page loads without signing in; signed-in `/centres` appears in the workspace sidebar.
+- [ ] Search a city/area and confirm the map and facility cards update; test 3/5/10/20 km radius and category filters.
+- [ ] Location permission is requested only after selecting “Use my location”; denied permission shows a useful message.
+- [ ] Facility detail panel shows listed address/contact/hours where available and opens OpenStreetMap directions.
+- [ ] Public visitor can read facility reviews; unauthenticated visitor cannot submit a review.
+- [ ] Signed-in member can submit a 1–5 star review; submitting again updates their own review rather than duplicating it.
+- [ ] Landing page links to Explore, About, Help, Login and Register; inspect mobile layout and animations.
