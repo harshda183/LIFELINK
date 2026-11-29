@@ -167,6 +167,29 @@ All protected endpoints require `Authorization: Bearer <accessToken>`.
 | PATCH | `/api/requests/:id/status` | Hospital owner/Admin | Update request status |
 | GET | `/api/requests/stats` | Admin | Aggregated dashboard statistics |
 
+## API Testing with Postman
+
+### User Registration
+![ER diagram](docs/screenshots/er-diagram.png)
+
+### User Registration
+![Register API](docs/screenshots/register-api.png)
+
+### User Registration
+![Register API](docs/screenshots/register1-api.png)
+
+### User Login
+![Login API](docs/screenshots/login-api.png)
+
+### User Login
+![Login API](docs/screenshots/login(invalid-password)-api.png)
+
+### Blood Requests
+![Get Requests API](docs/screenshots/get-requests.png)
+
+### Update Request Status
+![Update Status API](docs/screenshots/update-status.png)
+
 ## Real-time events
 
 The Socket.IO handshake uses the access token in `auth.token`. Connected clients join a private `user:<id>` room. Donors receive `blood:alert` when a matching request is created; hospitals receive `response:new` when a matched donor responds. Clients should reconnect/login when the short-lived access token expires.
