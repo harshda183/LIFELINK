@@ -212,8 +212,4 @@ The donor request alert workflow now uses a permissive demo matching rule: donor
 
 Hospital request creation returns `matchedDonors` and `notificationsSaved` counts to help diagnose matching/delivery.
 
-## Community request visibility fix (donor demo)
-- The donor Community Board now lists **all open/partially fulfilled requests**, regardless of whether that donor was matched when the hospital created the request.
-- Registered donors can submit Accept/Decline responses from the Community Board; the old matched-donor restriction no longer blocks responses.
-- Saved and live alerts are still sent to donors whose blood group matches the request, independent of city and the donor availability toggle.
-- This is a demo discovery workflow only. A licensed blood bank/clinician must verify eligibility and compatibility before donation.
+
